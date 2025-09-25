@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Hi Time</title>
+  <style>
+    :root {
+      --text: #1a1a1a;
+      --accent: #0b74c4;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", sans-serif;
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      text-align: center;
+      padding: 20px;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      transition: background 0.5s ease-in-out;
+    }
+
+    body.dia {
+      background: url('https://source.unsplash.com/1600x900/?sunny,sky') no-repeat center center fixed;
+      background-color: #fff8e1;
+    }
+
+    body.noite {
+      background: url('https://source.unsplash.com/1600x900/?night,stars') no-repeat center center fixed;
+      background-color: #0b2540;
+      color: #ffffff;
+    }
+
+    .container {
+      max-width: 400px;
+      background-color: rgba(255, 255, 255, 0.85);
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    body.noite .container {
+      background-color: rgba(0, 0, 0, 0.6);
+    }
+
+    h1 {
+      font-size: 32px;
+      margin-bottom: 10px;
+    }
+
+    .time {
+      font-size: 48px;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .date {
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+
+    .day-type {
+      font-size: 18px;
+      font-weight: bold;
+      color: var(--accent);
+      margin-bottom: 20px;
+    }
+
+    .quote {
+      font-style: italic;
+      font-size: 16px;
+      color: #555;
+    }
+
+    body.noite .quote {
+      color: #ddd;
+    }
+
+    @media (max-width: 500px) {
+      .time {
+        font-size: 36px;
+      }
+
+      h1 {
+        font-size: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1 id="greeting">Olá!</h1>
+    <div class="time" id="time">--:--</div>
+    <div class="date" id="date">-- de ----- de ----</div>
+    <div class="day-type" id="dayType">Dia útil ou fim de semana</div>
+    <div class="quote" id="quote">"Frase motivacional aparecerá aqui."</div>
+  </div>
+
+  <script>
+    const greetingEl = document.getElementById("greeting");
+    const timeEl = document.getElementById("time");
+    const dateEl = document.getElementById("date");
+    const dayTypeEl = document.getElementById("dayType");
+    const quoteEl = document.getElementById("quote");
+
+    const frasesMotivacionais = [
+      "Acredite em você e tudo será possível.",
+      "O sucesso é a soma de pequenos esforços repetidos diariamente.",
+      "Você é mais forte do que imagina.",
+      "A persistência realiza o impossível.",
+      "Grandes coisas levam tempo. Continue.",
+      "Seja a mudança que você quer ver no mundo.",
+      "Cada dia é uma nova chance de recomeçar.",
+      "Não espere por oportunidades. Crie-as.",
+      "Coragem é agir com o coração.",
+      "Foco, força e fé!"
+    ];
+
+    function atualizar() {
+      const agora = new Date();
+
+      // ⏰ Hora
+      const horas = agora.getHours();
+      const minutos = String(agora.getMinutes()).padStart(2, "0");
+      const horaStr = String(horas).padStart(2, "0");
+      timeEl.textContent = `${horaStr}:${minutos}`;
+
+      // 🎉 Saudação
+      let saudacao = "";
+      if (horas >= 5 && horas < 12) {
+        saudacao = "Bom dia ☀️";
+      } else if (horas >= 12 && horas < 18) {
+        saudacao = "Boa tarde 🌤️";
+      } else {
+        saudacao = "Boa noite 🌙";
+      }
+      greetingEl.textContent = saudacao;
+
+      // 📆 Data
+      const opcoesData = { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' };
+      dateEl.textContent = new Intl.DateTimeFormat('pt-BR', opcoesData).format(agora);
+
+      // 📅 Tipo de dia
+      const diaSemana = agora.getDay(); // 0 = domingo, 6 = sábado
+      const tipo = (diaSemana === 0 || diaSemana === 6) ? "Fim de semana 🛌" : "Dia útil 💼";
+      dayTypeEl.textContent = tipo;
+
+      // 💬 Frase motivacional aleatória
+      const indice = Math.floor(Math.random() * frasesMotivacionais.length);
+      quoteEl.textContent = `"${frasesMotivacionais[indice]}"`;
+
+      // 🎨 Aplicar classe de fundo (dia/noite)
+      const body = document.body;
+      if (horas >= 6 && horas < 18) {
+        body.classList.remove("noite");
+        body.classList.add("dia");
+      } else {
+        body.classList.remove("dia");
+        body.classList.add("noite");
+      }
+    }
+
+    atualizar();
+    setInterval(atualizar, 60 * 1000);
+  </script>
+</body>
+</html>
